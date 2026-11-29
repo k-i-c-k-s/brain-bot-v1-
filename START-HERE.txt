@@ -1,0 +1,97 @@
+BRAIN BOT FOR WINDOWS
+
+Install or update
+Close Brain Bot, wait ten seconds, extract the whole ZIP, and double-click
+Install Brain Bot.cmd. If prompted, install Node.js 22 or newer and rerun
+the installer. Approve the Windows administrator prompt for the file copy.
+Open Brain Bot from Start or your desktop. The shortcut opens a dedicated
+Brain Bot window using Microsoft Edge or Google Chrome. The local server runs in the background. Closing the last app
+window stops its local server after a short delay. For a regular browser
+tab, use Open in Browser.cmd.
+
+Local Qwen and sidebar tabs
+Install Ollama for Windows from https://ollama.com/download/windows and open it.
+In PowerShell run: ollama pull qwen3:4b-instruct
+Select OLLM above + New chat to chat with Qwen locally. ChatGPT and Gemini
+select individual providers. Workflow uses your default workflow from Settings.
+Workflow shows the local OLLM plan and waits for your choice. Click Yes, make it or reply yes to start. Keep the plan saves it without starting the work. Pending plans can be reopened in their chat.
+
+Chat folders and saved work
+Click + Link folder in the left sidebar. Choose or create a folder on your
+PC in the Windows picker. Click + New chat to start a conversation there.
+The chat header shows the active location. Each message is saved under
+Brain Bot Chats inside that folder. Click a chat in the sidebar to reopen it.
+Save reply writes one answer as a Markdown file. Save chat as file writes
+the whole conversation. Both go directly into the selected folder. Repeated
+exports create numbered copies. My chats uses Brain Bot in your user folder.
+On upgrade, existing chat folders keep their original names.
+Brain Bot reopens your last folder and chat when available. Old unsaved chats
+from earlier releases are unavailable after you close their window.
+
+Connect with an account
+Open Settings. In ChatGPT, follow Get Codex to install the official CLI.
+Click Sign in. If the browser does not open, click Continue with ChatGPT
+in the sign-in panel. Brain Bot shows Account connected after approval.
+In PowerShell, use codex.cmd login for an npm install or codex.exe login
+for a standalone install. Then click Use signed-in account in Brain Bot.
+For Gemini, use Get Antigravity CLI, sign in with your personal Google
+account, then verify in its Settings section. Type agy in PowerShell if needed.
+Account mode uses each provider's own allowance and resets that provider's
+model to Automatic when switching from API. Extra credit settings are
+controlled by the provider. Logins stay with the official tools on this PC.
+For paid Claude, choose Use Claude account manually. Copy the prompt to
+Claude, then paste the reply back into the same chat. In Route the task,
+Claude can draft or review, including one handoff per long-draft section. Automated Claude replies and
+additional providers use their configured API connections.
+
+Optional API keys
+Open Accounts or Settings and find the ChatGPT, Gemini or Claude section.
+Enter your API key in that section and click Connect. Brain Bot
+checks the provider's model list. Your key needs model-list and generation
+access. API usage may incur charges on the provider account.
+Windows encrypts the saved key for your Windows user. To replace or remove
+it, return to Accounts. Elsewhere, keys entered in Accounts are session-only.
+
+Chat and models
+With one provider connected, type a message and press Send. With both
+OpenAI and Gemini connected, the default workflow asks both and sends their
+drafts to OpenAI for a combined reply. In Settings > Sending, choose separate
+replies, routing or Send to all providers. Send to all includes Claude when
+connected, as well as additional enabled API models. Each provider section in Settings lets
+you select a model or enter a model ID. Click Save model in that section. Automatic
+chooses an available text model. Previous CLI-only model choices reset to
+Automatic on this update. Your request history and workflow preference carry over.
+
+Follow-ups include up to four previous turns. New conversation clears the
+current chat context. The workspace ledger shows provider-reported tokens
+sent and received, per request and in total. Unreported counts show a dash.
+Settings > Additional providers retains its separate session-key and model
+configuration. More details on routing are in ROUTING-GUIDE.md.
+
+Troubleshooting
+If a key is rejected, check the selected provider and its API permissions.
+If a message fails after connecting, check the provider's API billing and quota,
+or choose another text model in Settings. The local server listens only on
+127.0.0.1. An internet connection is required to contact the cloud providers.
+Models, encrypted Windows credentials and usage history are under
+%LOCALAPPDATA%\Duet. Program files are under Program Files\Brain Bot, in a folder for each installed build.
+
+Deleting chats and automatic backups
+Open a saved chat and click Delete chat. Confirm its title to remove it.
+Go to Settings > Auto backup. Enter a full filename ending in .brainbot,
+or click Browse, choose a location and name, then Enable auto backup.
+Use a new name for a new destination. The app writes the first backup
+immediately and updates it after saved changes. Pause keeps the last copy.
+All linked chat folders must be accessible for a complete backup.
+Restore workspace opens a separate local copy and reopens the selected chat.
+Restored linked folders are recreated locally, including on another PC.
+Backups include saved conversations, workflow, models and usage. API keys,
+unsent text, and separately exported documents are outside the backup.
+
+If neither provider opens from Settings, double-click Connect Accounts.cmd
+in the extracted folder. Choose ChatGPT or Google. After signing in, click
+Use signed-in account in the matching Brain Bot provider section.
+
+If no Google sign-in window appears, double-click GoogleSignIn.cmd. It stays
+open to display setup instructions or errors. You can also start the CLI in
+PowerShell with the command shown in the Gemini sign-in panel.

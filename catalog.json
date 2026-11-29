@@ -1,0 +1,246 @@
+[
+  {
+    "id": "nvidia-nim",
+    "name": "NVIDIA NIM",
+    "base": "https://integrate.api.nvidia.com/v1",
+    "link": "https://build.nvidia.com/settings/api-keys",
+    "examples": [
+      "poolside/laguna-xs-2.1",
+      "z-ai/glm-5.3-flash",
+      "moonshotai/kimi-k2.6"
+    ]
+  },
+  {
+    "id": "modelscope",
+    "name": "ModelScope",
+    "base": "https://api-inference.modelscope.cn/v1",
+    "link": "https://modelscope.cn/my/myaccesstoken",
+    "examples": [
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "nex-agi/Nex-N2.5-mini",
+      "nex-agi/Nex-N2.5-Pro"
+    ]
+  },
+  {
+    "id": "cloudflare-workers-ai",
+    "name": "Cloudflare Workers AI",
+    "base": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+    "link": "https://dash.cloudflare.com/profile/api-tokens",
+    "examples": [
+      "@cf/thinkingmachines/inkling-2-small",
+      "@cf/zai-org/glm-5.3",
+      "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+    ]
+  },
+  {
+    "id": "opencode-zen",
+    "name": "OpenCode Zen",
+    "base": "https://opencode.ai/zen/v1",
+    "link": "https://opencode.ai/auth",
+    "examples": [
+      "mistral-large-4",
+      "deepseek-v4.1-flash",
+      "space-bunny-free"
+    ]
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "base": "https://openrouter.ai/api/v1",
+    "link": "https://openrouter.ai/workspaces/default/keys",
+    "examples": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "stealth/crouton-alpha",
+      "baidu/ernie-5.5-flash-preview:free"
+    ]
+  },
+  {
+    "id": "kilo-code",
+    "name": "Kilo Code",
+    "base": "https://ai-gateway.kilo.ai/api/v1",
+    "link": "https://app.kilo.ai/profile",
+    "examples": [
+      "dots-studio-dots-3-note-preview-free",
+      "recursive/flint-v1.0:free",
+      "xingchen-agi/xing4.0-29b-a4b:free"
+    ]
+  },
+  {
+    "id": "google-gemini",
+    "name": "Google Gemini",
+    "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "link": "https://aistudio.google.com/app/apikey",
+    "examples": [
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemini-3.7-flash"
+    ]
+  },
+  {
+    "id": "llm7-io",
+    "name": "LLM7.io",
+    "base": "https://api.llm7.io/v1",
+    "link": "https://token.llm7.io",
+    "examples": [
+      "glm-5.3-flash",
+      "deepseek-v4-pro",
+      "DeepSeek-V4-Flash-0731"
+    ]
+  },
+  {
+    "id": "mistral-ai",
+    "name": "Mistral AI",
+    "base": "https://api.mistral.ai/v1",
+    "link": "https://console.mistral.ai/api-keys",
+    "examples": [
+      "codestral",
+      "mistral-medium-3-5-128b",
+      "mistral-small-4"
+    ]
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "base": "https://api.cohere.com/v2",
+    "link": "https://dashboard.cohere.com/api-keys",
+    "examples": [
+      "command-r7b-arabic",
+      "command-r",
+      "command-r7b"
+    ]
+  },
+  {
+    "id": "groq",
+    "name": "Groq",
+    "base": "https://api.groq.com/openai/v1",
+    "link": "https://console.groq.com/keys",
+    "examples": [
+      "openai/gpt-oss-safeguard-20b",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ]
+  },
+  {
+    "id": "ovhcloud-ai-endpoints",
+    "name": "OVHcloud AI Endpoints",
+    "base": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    "link": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+    "examples": [
+      "Qwen3.8-27B",
+      "Qwen3.6-27B",
+      "Qwen3.5-9B"
+    ]
+  },
+  {
+    "id": "agnes-ai",
+    "name": "Agnes AI",
+    "base": "https://apihub.agnes-ai.com/v1",
+    "link": "https://platform.agnes-ai.com/settings/apiKeys",
+    "examples": [
+      "agnes-video-2.5-flash",
+      "agnes-3.0-flash",
+      "agnes-2.5-flash"
+    ]
+  },
+  {
+    "id": "aion-labs",
+    "name": "Aion Labs",
+    "base": "https://api.aionlabs.ai/v1",
+    "link": "https://www.aionlabs.ai/app/api-keys/",
+    "examples": [
+      "aion-labs-aion-3-0-mini",
+      "aion-labs-aion-3-0",
+      "aion-labs-aion-2-0"
+    ]
+  },
+  {
+    "id": "gonka-broker",
+    "name": "Gonka Broker",
+    "base": "https://proxy.gonkabroker.com/v1",
+    "link": "https://app.gonkabroker.com/signup",
+    "examples": [
+      "zai-org-glm-5-3-flash",
+      "deepseek-ai-deepseek-v4-flash-0731",
+      "minimaxai-minimax-m2-7"
+    ]
+  },
+  {
+    "id": "z-ai-zhipu-ai",
+    "name": "Z AI (Zhipu AI)",
+    "base": "https://open.bigmodel.cn/api/paas/v4",
+    "link": "https://open.bigmodel.cn/usercenter/apikeys",
+    "examples": [
+      "glm-4.7",
+      "glm-4.6",
+      "glm-4.5-air"
+    ]
+  },
+  {
+    "id": "perch-ai",
+    "name": "Perch AI",
+    "base": "-",
+    "link": "",
+    "examples": [],
+    "note": "This catalogue entry has no public inference API."
+  },
+  {
+    "id": "chutes-ai",
+    "name": "Chutes.ai",
+    "base": "https://api.chutes.ai/v1",
+    "link": "https://chutes.ai/",
+    "examples": [
+      "deepseek-ai/DeepSeek-R1",
+      "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    ]
+  },
+  {
+    "id": "glhf-chat",
+    "name": "Glhf.chat",
+    "base": "https://glhf.chat/api/openai/v1",
+    "link": "https://glhf.chat/",
+    "examples": [
+      "meta-llama/Meta-Llama-3.1-70B-Instruct",
+      "mistralai/Mixtral-8x7B-Instruct-v0.1"
+    ]
+  },
+  {
+    "id": "grok-xai",
+    "name": "Grok (xAI)",
+    "base": "https://api.x.ai/v1",
+    "link": "https://console.x.ai/",
+    "examples": [
+      "grok-2-mini",
+      "grok-2"
+    ]
+  },
+  {
+    "id": "siliconflow",
+    "name": "SiliconFlow",
+    "base": "https://api.siliconflow.cn/v1",
+    "link": "https://cloud.siliconflow.cn/account/ak",
+    "examples": [
+      "tencent-hunyuan-mt-7b",
+      "xingchenagi-xing4-0-29b"
+    ]
+  },
+  {
+    "id": "ollama-cloud",
+    "name": "Ollama Cloud",
+    "base": "https://ollama.com/api",
+    "link": "https://ollama.com/settings/keys",
+    "examples": [
+      "deepseek-v4-pro:0813",
+      "minimax-m3"
+    ]
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "base": "https://api.cline.bot/api/v1",
+    "link": "https://app.cline.bot",
+    "examples": [
+      "anthropic/claude-sonnet-4-6"
+    ],
+    "note": "Separate Cline API billing. The promotional CLI models are unavailable here."
+  }
+]

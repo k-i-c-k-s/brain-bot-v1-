@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="duet-session" content="DUET_SESSION_TOKEN"><meta name="theme-color" content="#292d30">
+<link rel="icon" href="/brain-bot.ico"><title>Brain Bot · AI workspace</title><link rel="stylesheet" href="/duet.css">
+<link rel="modulepreload" href="/duet.js"><link rel="modulepreload" href="/home.js"><link rel="modulepreload" href="/settings.js"><link rel="modulepreload" href="/plugins.js"><link rel="modulepreload" href="/presets.mjs"><link rel="modulepreload" href="/routing.js"><link rel="modulepreload" href="/chat-files.js"><link rel="modulepreload" href="/all.js"><link rel="modulepreload" href="/attachments.js"><link rel="modulepreload" href="/attachment-data.mjs"><link rel="modulepreload" href="/backup.js"><link rel="modulepreload" href="/goal.mjs"><link rel="modulepreload" href="/project-files.js">
+<script type="module" src="/duet.js"></script>
+<script type="module" src="/home.js"></script><script type="module" src="/settings.js"></script></head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home" aria-label="Brain Bot home"><img src="/brain-bot.ico" alt="" width="32" height="32" decoding="async">Brain Bot <small>v42</small></a>
+<nav class="mainNav" aria-label="Main navigation"><a class="quiet" id="homeTab" href="#home">Home</a><a class="quiet" id="workspaceTab" href="#workspace">Chat</a><a class="quiet" id="docsTab" href="#documents">Documents</a><a class="quiet settingsLink" href="#settings">Settings</a></nav>
+<button class="quiet" id="accounts">Accounts <span aria-hidden="true">↗</span></button></div></header>
+<main id="homePage" aria-labelledby="homeTitle">
+  <div class="homeStage">
+    <div class="homeIntro">
+      <h1 id="homeTitle">Brain Bot<span aria-hidden="true">.</span></h1>
+      <p>One chat for your AI agents. Pick a model or let Brain Bot route the work.</p>
+      <div class="homeActions"><a class="homeChat" href="#workspace">Open chat <span aria-hidden="true">→</span></a><a href="#documents">Setup guide</a></div>
+    </div>
+    <div class="particlePanel">
+      <canvas id="particleArt" width="560" height="500" aria-hidden="true"></canvas>
+      <div class="particleTools" role="group" aria-label="Particle animation">
+        <div class="shapeSwitch" role="group" aria-label="Particle shape">
+          <button type="button" data-shape="orb" aria-pressed="true">Orb</button>
+          <button type="button" data-shape="ring" aria-pressed="false">Ring</button>
+          <button type="button" data-shape="monogram" aria-pressed="false">B</button>
+        </div>
+        <button type="button" id="motionToggle" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+      </div>
+    </div>
+  </div>
+</main>
+<main id="workspace" data-target="workflow" hidden>
+<button id="menuToggle" type="button" aria-controls="chatSidebar" aria-expanded="false"><span class="menuLines" aria-hidden="true"></span>Chat menu<span id="mobileTarget">Workflow</span></button>
+<aside class="sidebar" id="chatSidebar" aria-label="Chat navigation">
+  <div class="sidebarScroll">
+    <nav id="providerTabs" aria-label="Chat destination">
+      <button type="button" data-target="workflow" aria-pressed="true"><i class="agentMark" aria-hidden="true"></i><span>Workflow</span></button>
+    </nav>
+    <button type="button" id="new" class="sideNew">+ New chat</button>
+    <details class="sideGroup" open><summary>Folders <span id="folderCount"></span></summary>
+    <nav id="folderList" aria-label="Folders"></nav>
+    <button type="button" id="linkFolder" class="linkFolder">+ Link folder</button></details>
+    <details class="sideGroup" open><summary>Chats <span id="chatCount"></span></summary>
+    <input id="findChat" type="search" placeholder="Find a chat…" aria-label="Find a saved chat in this folder" hidden>
+    <nav id="chatList" aria-label="Saved chats"></nav><p class="sideHint" id="chatFilterHint"></p></details>
+  </div>
+  <div class="sidebarBottom">
+    <button type="button" id="pluginsTab" class="pluginsTab" aria-pressed="false" aria-controls="pluginsPane">
+      <i class="pluginMark" aria-hidden="true">⬡</i>
+      <span class="pluginTabText"><strong>Plugins</strong><small id="pluginsTabMeta">Run &amp; download</small></span>
+      <span id="pluginsBadge" class="pluginsBadge" hidden>0</span>
+    </button>
+  </div>
+</aside>
+<div class="chatPane" id="chatPane"><div class="chatHeader"><div><h1 id="chatTitle">New chat</h1><div id="folderPath" class="hint"></div></div><div class="chatCommands"><button type="button" id="exportChat" hidden>Save chat as file</button><button type="button" id="deleteChat" hidden>Delete chat</button></div></div>
+<p id="fileNotice" role="status"></p><button id="retrySave" hidden type="button">Retry save</button>
+  <div id="turns" aria-live="polite"></div>
+  <div id="activity" hidden><span id="activityText" role="status"></span><button type="button" id="stopGoal" hidden>Stop goal</button><span id="activityTime" aria-hidden="true"></span></div>
+  <section class="compose"><div class="composeHead"><label for="question" id="label">Your message</label></div>
+    <form id="form"><fieldset id="presets"><legend>Chat preset</legend></fieldset><textarea maxlength="8000" id="question" rows="3" placeholder="Type a message…"></textarea>
+      <div class="attachmentBar"><button type="button" id="attach">＋ Attach files</button><input id="attachmentInput" type="file" multiple hidden accept=".docx,.pptx,.pdf,.txt,.md,.csv,.tsv,.json,.log,.yaml,.yml,.xml,.html,.css,.js,.ts,.py"><div id="attachmentList" aria-label="Attached files"></div></div>
+    <p id="attachmentStatus" role="status"></p>
+    <p id="cooldownNote" class="hint" role="timer" hidden></p>
+    <button id="useLocalWhileWaiting" type="button" hidden>Switch to local OLLM</button>
+    <div class="actions"><span id="recipientHint"></span><button class="send" id="send" type="submit">Send</button><button id="stop" type="button" hidden>Stop</button></div>
+    </form><p role="status" class="issue" id="issue" hidden></p></section>
+  <section class="ledger" aria-label="Token usage"><h2>All-time token usage</h2>
+    <dl class="tokenTotals"><div><dt>Sent</dt><dd id="sumSent">—</dd></div><div><dt>Received</dt><dd id="sumReceived">—</dd></div><div><dt>Total used</dt><dd id="sumTotal">—</dd></div></dl>
+    <p id="coverage" class="hint" role="status"></p>
+    <details id="ledgerDetails"><summary>Request history <span id="historyCount"></span></summary>
+      <div class="tableWrap"><table><thead><tr><th>Request</th><th>Sent</th><th>Received</th><th>Total</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+      <button type="button" id="moreRows" hidden>Show more requests</button>
+    </details>
+  </section>
+</div>
+<section class="pluginsPane" id="pluginsPane" aria-labelledby="pluginsHeading" hidden>
+  <div class="chatHeader">
+    <div>
+      <h1 id="pluginsHeading">Plugins</h1>
+      <div class="hint" id="pluginsSubtitle">Download and run local tools or prompt workflows inside Brain Bot.</div>
+    </div>
+    <div class="chatCommands">
+      <button type="button" id="importPluginBtn">Import plugin file</button>
+      <input type="file" id="importPluginInput" accept=".json,.bbplugin.json" hidden>
+      <button type="button" id="pluginsBackBtn">← Back to chat</button>
+    </div>
+  </div>
+  <div class="pluginToolbar">
+    <div class="pluginFilterTabs" role="tablist" aria-label="Plugin availability">
+      <button type="button" role="tab" data-filter="all" aria-selected="true">All <span id="pluginCountAll"></span></button>
+      <button type="button" role="tab" data-filter="installed" aria-selected="false">Ready to run <span id="pluginCountInstalled"></span></button>
+      <button type="button" role="tab" data-filter="available" aria-selected="false">Available to download <span id="pluginCountAvailable"></span></button>
+    </div>
+    <div class="pluginSearchRow">
+      <input type="search" id="pluginSearch" placeholder="Search plugins…" aria-label="Search plugins">
+      <select id="pluginCategory" aria-label="Filter by category"><option value="all">All categories</option></select>
+    </div>
+  </div>
+  <p id="pluginsStatus" class="hint" role="status"></p>
+  <section id="pluginRunner" class="pluginRunner" hidden aria-labelledby="runnerTitle">
+    <div class="pluginRunnerHead">
+      <div>
+        <h2 id="runnerTitle">Run plugin</h2>
+        <p id="runnerDesc" class="hint"></p>
+      </div>
+      <button type="button" id="runnerClose">Close</button>
+    </div>
+    <form id="runnerForm" class="runnerForm">
+      <div id="runnerFields" class="runnerFields"></div>
+      <div class="agentButtons">
+        <button type="submit" class="send" id="runnerSubmit">▶ Run plugin</button>
+        <span id="runnerMeta" class="hint" role="status"></span>
+      </div>
+    </form>
+    <div id="runnerResultWrap" class="runnerResultWrap" hidden>
+      <div class="runnerResultHead">
+        <h3>Output</h3>
+        <div class="agentButtons">
+          <button type="button" id="runnerSendChat" class="send">Send to Chat</button>
+          <button type="button" id="runnerCopy">Copy output</button>
+          <button type="button" id="runnerDownload">Download output</button>
+        </div>
+      </div>
+      <pre id="runnerOutput" class="pluginOutput"></pre>
+    </div>
+  </section>
+  <div id="pluginGrid" class="pluginGrid"></div>
+</section>
+</main>
+<main id="documentsPage" hidden>
+<a class="back" href="#workspace">← Back to chat</a>
+<h1>Documents</h1>
+<p class="guideIntro">Choose the model you want to use. OLLM runs on your PC. For hosted models, connect the provider in <a href="#settings">Settings</a>.</p>
+<details class="guideSection"><summary>Run a goal until it is met</summary><p>Select <strong>Goal</strong> and describe what the finished result must contain. In Workflow, approve the local plan once. Brain Bot produces a draft, reviews it against the goal, and revises it automatically while there is more work it can do. Workflow uses OLLM for the checks. Direct chats use your selected agent. Each check or revision is another model request. Progress appears in the chat. Click <strong>Stop</strong> at any time. A blocked goal shows what is missing. For software, the review inspects the supplied files. Running the project and testing external services require separate verification.</p></details>
+<details class="guideSection"><summary>Download a built app</summary><p>Select Build in chat and describe the app. In Workflow, approve the plan. When a reply contains project files, choose <strong>Download project ZIP</strong>, extract the ZIP, and follow the included README if provided. Expand the file count to download individual files. Downloads are also available when you reopen the saved chat.</p></details>
+<details class="guideSection"><summary>Use files in a chat</summary>
+<p>Click <strong>Attach files</strong> beside the message box. Choose Word (.docx), PowerPoint (.pptx), a PDF with selectable text, or a text file such as Markdown or CSV. Wait for the file names to appear, then ask a question. Sending files with an empty message asks for a summary.</p>
+<p>Brain Bot reads the text on this PC and includes it in requests to the providers handling the chat. The text is saved with the chat for follow-ups. Use the × beside a file name to leave it out of the next message, or start a new chat to clear the list.</p>
+<p>Attach up to five files, 12 MB each, with 64,000 characters of extracted text in total. For image-only scans, use a searchable PDF or paste the text.</p></details>
+<details class="guideSection" open><summary>Install and run Brain Bot on Windows</summary>
+<ol><li>Install Node.js LTS (version 22 or newer), including npm. Open a new PowerShell window and check the version.<pre><code>node --version</code></pre></li>
+<li>Close Brain Bot before updating. Extract the entire ZIP into one folder, open <strong>Install Brain Bot.cmd</strong> and approve the Windows permission prompt for the file copy.</li>
+<li>Open <strong>Brain Bot</strong> from your desktop or Start menu. The server runs in the background and closes shortly after the last app window closes. The desktop window uses Edge or Chrome.</li></ol>
+<p><a href="https://nodejs.org/en/download" target="_blank" rel="noreferrer">Download Node.js for Windows ↗</a></p></details>
+<details class="guideSection"><summary>OLLM · Qwen on your PC</summary>
+<ol><li>Install Ollama for Windows, open it from Start, then open PowerShell.</li>
+<li>Download the Qwen3 4B Instruct model (about 2.5 GB). Wait for <strong>success</strong>.<pre><code>ollama pull qwen3:4b-instruct</code></pre></li>
+<li>Check that the downloaded model appears in this list.<pre><code>ollama list</code></pre></li>
+<li>Leave Ollama running. In Brain Bot choose <strong>OLLM → New chat</strong> and send <em>Hello</em>. To try the same model directly in PowerShell, run this command and type a message. Enter <code>/bye</code> to exit.<pre><code>ollama run qwen3:4b-instruct</code></pre></li></ol>
+<p>If PowerShell cannot find <code>ollama</code>, reopen PowerShell after installation. If Brain Bot cannot reach Ollama, open Ollama on this PC and retry.</p>
+<p><a href="https://ollama.com/download/windows" target="_blank" rel="noreferrer">Ollama for Windows ↗</a> · <a href="https://ollama.com/library/qwen3:4b-instruct" target="_blank" rel="noreferrer">Qwen model ↗</a></p></details>
+<details class="guideSection"><summary>ChatGPT · OpenAI</summary>
+<ol><li>With Node.js and npm installed, open PowerShell and install Codex.<pre><code>npm.cmd install -g @openai/codex</code></pre></li>
+<li>Open <strong>Settings → Add more AI agents → ChatGPT → Sign in</strong> and complete sign-in. If the browser does not open, use <strong>Continue with ChatGPT</strong> in the sign-in panel, or run the npm-installed CLI directly.<pre><code>codex.cmd login</code></pre></li>
+<li>Click <strong>Use signed-in account</strong>. Return to chat, choose <strong>ChatGPT</strong>, and send <em>Hello</em>.</li></ol>
+<p>For an API connection, open <strong>API key connection</strong> in the same provider section, enter an OpenAI key and click <strong>Connect</strong>. Pick an available model or leave it on Automatic, then click <strong>Save model</strong>. API usage uses your platform billing.</p>
+<p><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noreferrer">Codex installation guide ↗</a> · <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API keys ↗</a></p></details>
+<details class="guideSection"><summary>Gemini · Google</summary>
+<ol><li>Install the Windows version of Google’s Antigravity CLI (<code>agy</code>) using the official guide below. Reopen PowerShell after installation.</li>
+<li>In <strong>Settings → Add more AI agents → Gemini</strong>, click <strong>Sign in</strong> and choose Google OAuth for your personal account. If no window opens, double-click <strong>GoogleSignIn.cmd</strong> in the extracted Brain Bot folder, or launch the installed CLI in PowerShell.<pre><code>agy</code></pre></li>
+<li>If PowerShell cannot find <code>agy</code> and the installer used its default folder, use the full path.<pre><code>&amp; "$env:LOCALAPPDATA\agy\bin\agy.exe"</code></pre></li>
+<li>Return to Settings and click <strong>Use signed-in account</strong>. Choose <strong>Gemini</strong> in the sidebar and send <em>Hello</em>.</li></ol>
+<p>For API access, enter a Gemini key under <strong>Settings → Add more AI agents → Gemini → API key connection</strong>, click <strong>Connect</strong>, then choose and save a model.</p>
+<p><a href="https://antigravity.google/docs/cli-getting-started" target="_blank" rel="noreferrer">Antigravity CLI installation guide ↗</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Google AI Studio keys ↗</a></p></details>
+<details class="guideSection"><summary>Claude · Anthropic</summary>
+<p><strong>Paid chat account.</strong> In <strong>Settings → Add more AI agents → Claude</strong>, turn on <strong>Use in Brain Bot</strong> and choose <strong>Use Claude account manually</strong>. For a first test, choose <strong>Route the task</strong> in Settings, select <strong>Workflow</strong> in chat, choose <strong>Review</strong> and send a short paragraph. When Claude is assigned the step, copy the prompt, open Claude, then paste its response into Brain Bot and click <strong>Save reply to chat</strong>.</p>
+<p><strong>Automatic replies.</strong> Create a key in Claude Console and set up API billing if needed. Enter it under <strong>Settings → Add more AI agents → Claude → API key connection → Connect</strong>. Pick an available Claude model, click <strong>Save model</strong>, and try the same review. The reply appears in Brain Bot automatically.</p>
+<p><a href="https://claude.ai/new" target="_blank" rel="noreferrer">Open Claude ↗</a> · <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Claude Console keys ↗</a></p></details>
+<details class="guideSection" id="guideExtras"><summary>Additional providers and model IDs</summary>
+<ol><li>Find the provider below and open its account page. Check which text models your account can access and its usage limits.</li>
+<li>Go to <strong>Settings → Add more AI agents → Additional providers</strong> and search for its name. Enter the required credentials and one model ID per line. <strong>Add examples</strong> fills in suggestions you can edit. Click <strong>Save provider</strong>.</li>
+<li>Choose <strong>Settings → Sending → Send to all providers</strong>, return to <strong>Workflow</strong>, and send a short test. This sends a request to every enabled recipient and may use paid quota.</li></ol>
+<p>Keys entered in Additional providers last for the current Brain Bot session. For repeat use, set the Windows user environment variable shown on the provider’s Settings card and reopen Brain Bot.</p>
+<p id="guideCatalogueStatus" role="status"></p><div id="guideCatalogue"></div></details>
+<details class="guideSection"><summary>Run a task across models</summary>
+<p>For an assessment, connect the cloud providers you want and download Qwen. Choose <strong>Settings → Sending → Route the task</strong>. In chat select <strong>Workflow</strong> and send <em>Extract the requirements from these notes, then write a checklist</em> with your notes. Workflow always asks local Qwen for a plan first. Review the plan, then click <strong>Yes, make it</strong> or reply <em>yes</em> to start. Choose <strong>Keep the plan</strong> to finish there. In Route the task mode, the local outline is the plan for a long assessment. Enabled ChatGPT and Gemini can draft separate sections at the same time after the outline. The progress strip lists each pending request. The closing section waits for the earlier sections.</p>
+<p>Use a provider’s sidebar button for a direct reply. Under <strong>Settings → Usage</strong> you can check requests and reported token counts.</p></details>
+</main>
+<main id="settingsPage" hidden>
+<a class="back" href="#workspace">← Workspace</a>
+<h1>Settings</h1>
+<nav class="settingsTabs" aria-label="Settings pages"><a href="#settings" aria-current="page">General</a><a href="#backup">Auto backup</a></nav>
+<section class="prefCard"><h2>Sending</h2><label for="workflow">Default workflow</label>
+<select id="workflow"><option value="blend">Combined reply from ChatGPT and Gemini</option><option value="compare">Separate replies from ChatGPT and Gemini</option><option value="route">Route the task</option><option value="all">Send to all providers</option></select>
+<p role="status" id="workflowNote"></p></section>
+<section class="prefCard"><h2>Chat history</h2>
+<p>Clear saved conversations and their attached text from My chats and all folders linked to this workspace. An enabled auto backup will update to reflect the deletion.</p>
+<button id="clearChats" type="button" disabled>Clear all chats</button>
+<p id="clearStatus" role="status"></p></section>
+<section class="prefCard usagePanel"><div class="sectionHead"><h2>Usage</h2><button id="reloadUsage" type="button">Refresh</button></div>
+<label class="period">Requests <select id="period"><option value="today">Today</option><option value="month">This month</option><option value="all">All time</option></select></label>
+<p class="hint">Each provider shows its requests for this period. Blending adds a request to ChatGPT.</p><small id="updated" role="status"></small></section>
+<button class="addAgents" id="addAgents" type="button" aria-expanded="false" aria-controls="agentManager"><span aria-hidden="true">＋</span> Add more AI agents</button>
+<div id="agentManager" hidden><section id="accountSections" aria-label="Primary providers">
+<p id="keyStorage" class="hint"></p><div class="providerGrid" id="primaryList"></div><section id="localProvider" class="providerCard" data-provider="ollm"><div class="providerHead"><h3>OLLM · Local Qwen</h3></div><p class="requestCount"></p></section></section>
+<template id="primaryTemplate"><section class="providerCard"><div class="providerHead"><h3></h3><span class="connectionState"></span></div>
+<p class="requestCount"></p>
+<form class="accountForm"><label>API key<input name="key" type="password" autocomplete="off" spellcheck="false" required maxlength="8192" placeholder="Enter API key"></label>
+<div class="agentButtons"><button class="connect" disabled>Connect</button><button class="disconnect" type="button" hidden>Disconnect</button></div><p role="status"></p></form>
+<form class="modelForm"><label>Default model<input name="model" spellcheck="false" maxlength="128" placeholder="Automatic"></label>
+<div class="modelChoices" aria-label="Available models"></div><div class="agentButtons"><button class="saveModel" disabled>Save model</button><button type="button" class="automatic">Use automatic</button></div><p role="status"></p></form></section></template>
+<section class="prefCard" aria-labelledby="extraTitle"><h2 id="extraTitle">Additional providers</h2>
+<p>Send to all includes each model you enable below. API charges can apply. Keys entered here last until Brain Bot closes. For repeat use, set the provider’s Windows environment variable.</p>
+<label class="filterLabel">Find a provider<input id="providerFilter" type="search" placeholder="Search by name" autocomplete="off"></label>
+<p id="extraNotice" role="status"></p><div class="providerGrid extras" id="extraList"></div></section>
+<template id="extraTemplate"><section class="providerCard"><div class="providerHead"><h3></h3><span class="connectionState"></span></div><p class="requestCount"></p><p class="providerNote"></p><a class="providerLink" target="_blank" rel="noreferrer">Provider account ↗</a>
+<form><label>API key<input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="8192"></label>
+<small class="envName"></small><label class="cf" hidden>Cloudflare account ID<input name="account" spellcheck="false"></label>
+<label>Enabled model IDs · one per line<textarea name="models" rows="2" spellcheck="false"></textarea></label>
+<div class="agentButtons"><button type="button" class="examples">Add examples</button><button class="save">Save provider</button><button class="disconnect" type="button">Disconnect</button></div><p role="status"></p></form></section></template>
+</div></main>
+<main id="backupPage" hidden>
+<a class="back" href="#workspace">← Workspace</a><h1>Settings</h1>
+<nav class="settingsTabs" aria-label="Settings pages"><a href="#settings">General</a><a href="#backup" aria-current="page">Auto backup</a></nav>
+<section class="prefCard"><h2>Auto backup</h2><p>Keep a named copy of your saved chats, folder structure, model settings and usage history. Brain Bot updates the file after changes while the app is open.</p>
+<form id="backupForm"><label for="backupFile">Backup file</label><div class="fileRow"><input id="backupFile" type="text" required placeholder="Full path ending in .brainbot"><button type="button" id="chooseBackup">Browse…</button></div>
+<div class="agentButtons"><button class="send" id="enableBackup">Enable auto backup</button><button type="button" id="saveBackup">Back up now</button><button type="button" id="pauseBackup">Pause</button></div></form>
+<p id="backupState" role="status"></p><p id="backupMessage" role="status"></p></section>
+<section class="prefCard"><h2>Restore a workspace</h2><p>Open a saved .brainbot file to resume its last chat. Restore opens a separate local copy. To keep backing up the restored workspace, choose a new filename above.</p>
+<form id="restoreForm"><label for="restoreFile">File to restore</label><div class="fileRow"><input id="restoreFile" required type="text" placeholder="Full path to a .brainbot file"><button type="button" id="chooseRestore">Browse…</button></div><button id="restoreBackup">Restore workspace</button></form>
+<p class="hint">Backups contain readable chat data. API keys stay on this computer. Reconnect providers if you restore on another PC. Separately exported files stay in their original folders.</p><p role="status" id="restoreMessage"></p></section>
+</main><footer><span>Brain Bot</span></footer>
+<dialog id="signInDialog" aria-labelledby="signInTitle">
+<h2 id="signInTitle">Account sign-in</h2>
+<p id="signInStatus" role="status"></p>
+<p><a id="signInLink" target="_blank" rel="noreferrer" hidden>Continue with ChatGPT ↗</a></p>
+<div id="signInRecovery"><p id="signInHelp"></p><pre id="signInCommand"></pre><a id="signInInstall" target="_blank" rel="noreferrer">Installation guide ↗</a></div>
+<div class="agentButtons"><button id="signInVerify" type="button">Use signed-in account</button><button id="signInClose" type="button">Close</button></div>
+</dialog></body></html>
